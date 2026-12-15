@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-issn-v1",
+  "ontologyApiName": "networkAwaiAppIssn",
+  "ontologySha256": "0d90197ea954be842c68c97592d6449397cd8900366fda621c98a229f1f7d3a2",
+  "ontologyMetadataSha256": "3f6693062157d539cf8e689f5358487e33e0136390250544bb7eadb4f434cd10",
+  "sdkTreeSha256": "68a85fe39d23a78d330443b5cf4b15c2500658950fe5048ee6bbd590064c4d2f",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b2b8c0cfe835ab9361aa7ed17a3375f4bc48ddd948b37694daf381f650cb095d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2d4827a7454a2db060361e928464af8d72d94dfc0b6aaefa60b2351dd37c46ce"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "19045ebc955f66d8b91d6ba21099fcbf17aa68d30c6a29243c3f6c09239c1734"
+    },
+    {
+      "path": "sdk/ontology/actions/approvePhonologicalJudgment.ts",
+      "sha256": "e2a7b21ab8a8e26ab2bf97c1c27ce1ee514465294f2f95f24e12bca0b80d8d7e"
+    },
+    {
+      "path": "sdk/ontology/actions/emitPublicationEvent.ts",
+      "sha256": "95c457ae843aa4ddacaaa1e6cb1439c51b0ed933169aaeec29dfaa1103ba7339"
+    },
+    {
+      "path": "sdk/ontology/actions/lockRegistryEntry.ts",
+      "sha256": "75991424f465877d29b798bf153c03fc38eb6281fdd522fbfe82c00dcdb27659"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSerialPublication.ts",
+      "sha256": "b147d2fdc7b6e4e29c59380d45e9b0c435103b83b1e50aa8678fa23e4a38fbf5"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyWasmProvenance.ts",
+      "sha256": "849f6644527ba672f6217eebe26da3cd934f653447dca5d36d4a0ee6b6affb98"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "67826c7ea5e6e9781aa40be6a340aae996eaab85b10300542d5792976239cb16"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5af0c9483607509c49781f560b83176f8f6f5547dc50274879aae9fae8c8619e"
+    },
+    {
+      "path": "sdk/ontology/objects/PhonologicalJudgment.ts",
+      "sha256": "892c45f55fd4fb26266dd318f45eaaab8872ddbf5f2ec9d6e59cc6013844bed1"
+    },
+    {
+      "path": "sdk/ontology/objects/ProvenanceRecord.ts",
+      "sha256": "60da8a8cd5f932914c67dcc294d57dba3ea14d230d1acd89fe5a25bd98a4f858"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicationEvent.ts",
+      "sha256": "e60145122702097037a1c8001cc5d9bc9dadfb96b23ddcbe2a1f25503f3983c3"
+    },
+    {
+      "path": "sdk/ontology/objects/RegistryEntry.ts",
+      "sha256": "45f4543c40bfcd40321b6abcc5e3af275b23ec5bbaf4936893fded2bd2685cde"
+    },
+    {
+      "path": "sdk/ontology/objects/SerialPublication.ts",
+      "sha256": "17b80d11930e02e8b08e28a62b8dd3870d228298cf3a1363c08e6f4bb6fa195b"
+    },
+    {
+      "path": "sdk/ontology/objects/WasmArtifact.ts",
+      "sha256": "76c75462247c9c37ca575a3dfc4e6d48a35c7d26063a3be3565cc6f743ed79f9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

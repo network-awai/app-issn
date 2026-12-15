@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-issn
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.issnaiueosjudgment.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-issn")
+  (:iri-base "https://itonami.cloud/ns/issn-aiueos-judgment#")
+
+  (class :issn-aiueos-judgment/SerialPublication
+    (:extends [:kotoba/Resource])
+    (:implements [:issn-aiueos-judgment/DomainGovernedArtifact])
+    (:primary-key :issn-aiueos-judgment/entityId)
+    (:required [:issn-aiueos-judgment/entityId :issn-aiueos-judgment/issnCode :issn-aiueos-judgment/title :issn-aiueos-judgment/publicationYear :issn-aiueos-judgment/isActive :issn-aiueos-judgment/lastVerifiedAt])
+    (:invariant "issnCode matches pattern ^[0-9]{4}-[0-9]{4}[0-9X]$ AND issnCode is unique within registryEntry.namespace")
+    (:meaning "Enforces that every SerialPublication carries a syntactically valid ISSN and that no duplicate ISSN exists within a RegistryEntry namespace."))
+
+  (class :issn-aiueos-judgment/PhonologicalJudgment
+    (:extends [:kotoba/Resource])
+    (:implements [:issn-aiueos-judgment/DomainGovernedArtifact])
+    (:primary-key :issn-aiueos-judgment/entityId)
+    (:required [:issn-aiueos-judgment/entityId :issn-aiueos-judgment/judgmentId :issn-aiueos-judgment/inputText :issn-aiueos-judgment/confidenceScore :issn-aiueos-judgment/isApproved :issn-aiueos-judgment/evaluatedAt])
+    (:invariant "isApproved == true AND confidenceScore >= 0.85")
+    (:meaning "Ensures that a PhonologicalJudgment cannot be consumed by downstream publication workflows unless isApproved is true and confidenceScore exc"))
+
+  (class :issn-aiueos-judgment/WasmArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:issn-aiueos-judgment/DomainGovernedArtifact])
+    (:primary-key :issn-aiueos-judgment/entityId)
+    (:required [:issn-aiueos-judgment/entityId :issn-aiueos-judgment/artifactId :issn-aiueos-judgment/moduleVersion :issn-aiueos-judgment/buildTimestamp :issn-aiueos-judgment/isSigned :issn-aiueos-judgment/byteSize])
+    (:invariant "exists provenanceRecord r WHERE wasmArtifactHasProvenance(wasmArtifact, r) AND r.isVerified == true")
+    (:meaning "Guarantees that every WasmArtifact is linked to at least one ProvenanceRecord and that the provenance chain is cryptographically verifiable"))
+
+  (class :issn-aiueos-judgment/ProvenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:issn-aiueos-judgment/DomainGovernedArtifact])
+    (:primary-key :issn-aiueos-judgment/entityId)
+    (:required [:issn-aiueos-judgment/entityId :issn-aiueos-judgment/provenanceId :issn-aiueos-judgment/sourceCommit :issn-aiueos-judgment/buildEnvironment :issn-aiueos-judgment/isVerified :issn-aiueos-judgment/recordedAt])
+    (:invariant "forall e1, e2 in events(serialPublication): e1.occurredAt <= e2.occurredAt => e1.eventId precedes e2.eventId")
+    (:meaning "Enforces that PublicationEvents for a given SerialPublication are strictly ordered by occurredAt with no gaps or out-of-order insertions."))
+
+  (class :issn-aiueos-judgment/PublicationEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:issn-aiueos-judgment/DomainGovernedArtifact])
+    (:primary-key :issn-aiueos-judgment/entityId)
+    (:required [:issn-aiueos-judgment/entityId :issn-aiueos-judgment/eventId :issn-aiueos-judgment/eventType :issn-aiueos-judgment/issueNumber :issn-aiueos-judgment/isNotified :issn-aiueos-judgment/occurredAt])
+    (:invariant "registryEntry.isLocked == true => no ActionType targeting descendant objectTypes may execute")
+    (:meaning "Prevents any mutation to a RegistryEntry or its descendant objects once the entry is locked, ensuring immutability of the governance snapsho"))
+
+  (class :issn-aiueos-judgment/RegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:issn-aiueos-judgment/DomainGovernedArtifact])
+    (:primary-key :issn-aiueos-judgment/entityId)
+    (:required [:issn-aiueos-judgment/entityId :issn-aiueos-judgment/entryId :issn-aiueos-judgment/namespace :issn-aiueos-judgment/entryCount :issn-aiueos-judgment/isLocked :issn-aiueos-judgment/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A top-level registry record in the network-awai dapp that aggregates serial publications, judgments, and artifacts under a governed namespace."))
+
+  (relation :issn-aiueos-judgment/serialPublicationHasJudgment
+    (:from :issn-aiueos-judgment/SerialPublication)
+    (:to :issn-aiueos-judgment/PhonologicalJudgment)
+    (:foreign-key :issn-aiueos-judgment/entityId))
+
+  (relation :issn-aiueos-judgment/phonologicalJudgmentUsesWasmArtifact
+    (:from :issn-aiueos-judgment/PhonologicalJudgment)
+    (:to :issn-aiueos-judgment/WasmArtifact)
+    (:foreign-key :issn-aiueos-judgment/entityId))
+
+  (relation :issn-aiueos-judgment/wasmArtifactHasProvenance
+    (:from :issn-aiueos-judgment/WasmArtifact)
+    (:to :issn-aiueos-judgment/ProvenanceRecord)
+    (:foreign-key :issn-aiueos-judgment/entityId))
+
+  (relation :issn-aiueos-judgment/serialPublicationHasEvent
+    (:from :issn-aiueos-judgment/SerialPublication)
+    (:to :issn-aiueos-judgment/PublicationEvent)
+    (:foreign-key :issn-aiueos-judgment/entityId))
+
+  (relation :issn-aiueos-judgment/registryEntryContainsSerial
+    (:from :issn-aiueos-judgment/RegistryEntry)
+    (:to :issn-aiueos-judgment/SerialPublication)
+    (:foreign-key :issn-aiueos-judgment/entityId))
+
+  (action :issn-aiueos-judgment/register-serial-publication
+    (:target :issn-aiueos-judgment/SerialPublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new serial publication with a validated ISSN code and initial metadata into the network-awai registry."))
+
+  (action :issn-aiueos-judgment/approve-phonological-judgment
+    (:target :issn-aiueos-judgment/PhonologicalJudgment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a phonological judgment artifact as human-approved, enabling downstream publication workflows."))
+
+  (action :issn-aiueos-judgment/verify-wasm-provenance
+    (:target :issn-aiueos-judgment/ProvenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Cryptographically verifies the provenance chain for a WASM artifact's build record."))
+
+  (action :issn-aiueos-judgment/emit-publication-event
+    (:target :issn-aiueos-judgment/PublicationEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new publication lifecycle event (issue, correction, retraction) against a serial publication."))
+
+  (action :issn-aiueos-judgment/lock-registry-entry
+    (:target :issn-aiueos-judgment/RegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Locks a registry entry to prevent further mutations, typically after a governance review cycle."))
+
+)
