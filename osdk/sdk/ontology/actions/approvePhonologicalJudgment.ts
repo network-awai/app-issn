@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approvePhonologicalJudgment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
@@ -35,12 +41,6 @@ export namespace approvePhonologicalJudgment {
       nullable: false;
       type: 'string';
     };
-    evaluatedAt: {
-      displayName: 'EvaluatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,22 +53,28 @@ export namespace approvePhonologicalJudgment {
       nullable: false;
       type: 'string';
     };
-    inputText: {
-      displayName: 'InputText';
+    judgmentDigest: {
+      displayName: 'JudgmentDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    judgmentId: {
-      displayName: 'JudgmentId';
+    judgmentTimestamp: {
+      displayName: 'JudgmentTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +92,11 @@ export namespace approvePhonologicalJudgment {
   };
 
   /**
-   * Marks a phonological judgment artifact as human-approved, enabling downstream publication workflows.
+   * Approves a phonological judgment, transitioning its execution mode from VALIDATE_ONLY to VALIDATE_AND_EXECUTE.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -97,17 +105,17 @@ export namespace approvePhonologicalJudgment {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inputText: ActionParam.PrimitiveType<'string'>;
+    readonly judgmentDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly judgmentTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly judgmentId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace approvePhonologicalJudgment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a phonological judgment artifact as human-approved, enabling downstream publication workflows.
+     * Approves a phonological judgment, transitioning its execution mode from VALIDATE_ONLY to VALIDATE_AND_EXECUTE.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approvePhonologicalJudgment.Params,
@@ -132,29 +140,30 @@ export namespace approvePhonologicalJudgment {
 }
 
 /**
- * Marks a phonological judgment artifact as human-approved, enabling downstream publication workflows.
+ * Approves a phonological judgment, transitioning its execution mode from VALIDATE_ONLY to VALIDATE_AND_EXECUTE.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} inputText
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} judgmentId
+ * @param {ActionParam.PrimitiveType<"string">} judgmentDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} judgmentTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approvePhonologicalJudgment extends ActionDefinition<approvePhonologicalJudgment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approvePhonologicalJudgment';
-    description: 'Marks a phonological judgment artifact as human-approved, enabling downstream publication workflows.';
+    description: 'Approves a phonological judgment, transitioning its execution mode from VALIDATE_ONLY to VALIDATE_AND_EXECUTE.';
     displayName: 'Approve Phonological Judgment';
     modifiedEntities: {
       PhonologicalJudgment: {

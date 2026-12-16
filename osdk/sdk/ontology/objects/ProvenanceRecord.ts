@@ -17,16 +17,18 @@ import type {
 
 export namespace ProvenanceRecord {
   export type PropertyKeys =
-    | 'buildEnvironment'
+    | 'attestationTimestamp'
+    | 'canonicalTargetId'
+    | 'chainIntact'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'provenanceId'
-    | 'recordedAt'
-    | 'sourceCommit'
+    | 'ontologyVerificationState'
+    | 'provenanceChainDepth'
+    | 'repositoryAnchorId'
+    | 'sourceCommitHash'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +40,21 @@ export namespace ProvenanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'BuildEnvironment'
+     *   display name: 'AttestationTimestamp'
      */
-    readonly buildEnvironment: $PropType['string'] | undefined;
+    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChainIntact'
+     */
+    readonly chainIntact: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +88,27 @@ export namespace ProvenanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceId'
+     *   display name: 'ProvenanceChainDepth'
      */
-    readonly provenanceId: $PropType['string'] | undefined;
+    readonly provenanceChainDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceCommit'
+     *   display name: 'SourceCommitHash'
      */
-    readonly sourceCommit: $PropType['string'] | undefined;
+    readonly sourceCommitHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
     strictProps: ProvenanceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProvenanceRecord';
-    description: 'An immutable provenance entry linking a WASM artifact to its source inputs and build environment.';
+    description: 'A provenance chain record linking a WASM artifact to its build and publication lineage.';
     displayName: 'Provenance Record';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       wasmArtifact: $ObjectMetadata.Link<WasmArtifact, false>;
@@ -161,9 +175,21 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildEnvironment'
+       *   display name: 'AttestationTimestamp'
        */
-      buildEnvironment: $PropertyDef<'string', 'nullable', 'single'>;
+      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChainIntact'
+       */
+      chainIntact: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +223,27 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceId'
+       *   display name: 'ProvenanceChainDepth'
        */
-      provenanceId: $PropertyDef<'string', 'nullable', 'single'>;
+      provenanceChainDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceCommit'
+       *   display name: 'SourceCommitHash'
        */
-      sourceCommit: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceCommitHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

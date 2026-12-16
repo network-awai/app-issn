@@ -17,24 +17,32 @@ import type {
 
 export namespace RegistryEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'entryCount'
-    | 'entryId'
+    | 'entryStatus'
     | 'executionMode'
+    | 'governanceLevel'
     | 'governanceStatus'
     | 'isLocked'
-    | 'lastModifiedAt'
-    | 'namespace'
+    | 'lastModifiedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly serialPublications: SerialPublication.ObjectSet;
+    readonly serialPublication: $SingleLinkAccessor<SerialPublication>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,21 +64,21 @@ export namespace RegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryCount'
+     *   display name: 'EntryStatus'
      */
-    readonly entryCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly entryStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceLevel'
+     */
+    readonly governanceLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +94,21 @@ export namespace RegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'LastModifiedTimestamp'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly lastModifiedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Namespace'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly namespace: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface RegistryEntry extends $ObjectTypeDefinition {
     strictProps: RegistryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegistryEntry';
-    description: 'A top-level registry record in the network-awai dapp that aggregates serial publications, judgments, and artifacts under a governed namespace.';
+    description: 'A registry entry tracking the lifecycle state and governance status of a serial publication.';
     displayName: 'Registry Entry';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface RegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      serialPublications: $ObjectMetadata.Link<SerialPublication, true>;
+      serialPublication: $ObjectMetadata.Link<SerialPublication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,21 +199,21 @@ export interface RegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryCount'
+       *   display name: 'EntryStatus'
        */
-      entryCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      entryStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceLevel'
+       */
+      governanceLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +229,21 @@ export interface RegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'LastModifiedTimestamp'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastModifiedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Namespace'
+       *   display name: 'OntologyVerificationState'
        */
-      namespace: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

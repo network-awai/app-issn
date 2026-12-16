@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-phonological-judgment": {
       "apiName": "approve-phonological-judgment",
-      "description": "Marks a phonological judgment artifact as human-approved, enabling downstream publication workflows.",
+      "description": "Approves a phonological judgment, transitioning its execution mode from VALIDATE_ONLY to VALIDATE_AND_EXECUTE.",
       "displayName": "Approve Phonological Judgment",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "confidenceScore": {
           "dataType": {
             "type": "double"
@@ -45,15 +54,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "evaluatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EvaluatedAt",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -118,31 +118,40 @@
             }
           }
         },
-        "inputText": {
+        "judgmentDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InputText",
+          "displayName": "JudgmentDigest",
           "required": true,
           "typeClasses": []
         },
-        "isApproved": {
+        "judgmentTimestamp": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "JudgmentTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "judgmentId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JudgmentId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +178,7 @@
     },
     "emit-publication-event": {
       "apiName": "emit-publication-event",
-      "description": "Records a new publication lifecycle event (issue, correction, retraction) against a serial publication.",
+      "description": "Emits an immutable publication event recording a lifecycle state transition.",
       "displayName": "Emit Publication Event",
       "operations": [
         {
@@ -178,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -205,12 +223,21 @@
           "required": true,
           "typeClasses": []
         },
-        "eventId": {
+        "eventPayloadDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EventId",
+          "displayName": "EventPayloadDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EventTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -285,30 +312,30 @@
             }
           }
         },
-        "isNotified": {
+        "isImmutable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsNotified",
+          "displayName": "IsImmutable",
           "required": false,
           "typeClasses": []
         },
-        "issueNumber": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IssueNumber",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "occurredAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "OccurredAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +363,7 @@
     },
     "lock-registry-entry": {
       "apiName": "lock-registry-entry",
-      "description": "Locks a registry entry to prevent further mutations, typically after a governance review cycle.",
+      "description": "Locks a registry entry to prevent further modifications, enforcing governance immutability.",
       "displayName": "Lock Registry Entry",
       "operations": [
         {
@@ -345,6 +372,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -372,21 +408,12 @@
           "required": true,
           "typeClasses": []
         },
-        "entryCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EntryCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "entryId": {
+        "entryStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryId",
+          "displayName": "EntryStatus",
           "required": true,
           "typeClasses": []
         },
@@ -416,6 +443,15 @@
               }
             }
           }
+        },
+        "governanceLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceLevel",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -461,22 +497,31 @@
           "required": false,
           "typeClasses": []
         },
-        "lastModifiedAt": {
+        "lastModifiedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModifiedAt",
-          "required": false,
+          "displayName": "LastModifiedTimestamp",
+          "required": true,
           "typeClasses": []
         },
-        "namespace": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Namespace",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +548,7 @@
     },
     "register-serial-publication": {
       "apiName": "register-serial-publication",
-      "description": "Registers a new serial publication with a validated ISSN code and initial metadata into the network-awai registry.",
+      "description": "Registers a new serial publication with ISSN validation and creates an initial registry entry.",
       "displayName": "Register Serial Publication",
       "operations": [
         {
@@ -512,6 +557,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,31 +664,49 @@
           "required": false,
           "typeClasses": []
         },
-        "issnCode": {
+        "issnValue": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IssnCode",
+          "displayName": "IssnValue",
           "required": true,
           "typeClasses": []
         },
-        "lastVerifiedAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationLanguage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationLanguage",
+          "required": true,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastVerifiedAt",
+          "displayName": "RegistrationTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "publicationYear": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PublicationYear",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "title": {
@@ -670,22 +742,49 @@
     },
     "verify-wasm-provenance": {
       "apiName": "verify-wasm-provenance",
-      "description": "Cryptographically verifies the provenance chain for a WASM artifact's build record.",
+      "description": "Verifies the cryptographic provenance chain of a WASM artifact against its source commit.",
       "displayName": "Verify WASM Provenance",
       "operations": [
         {
-          "objectTypeApiName": "ProvenanceRecord",
+          "objectTypeApiName": "WasmArtifact",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "buildEnvironment": {
+        "artifactDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuildEnvironment",
+          "displayName": "ArtifactDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "artifactSizeBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ArtifactSizeBytes",
+          "required": true,
+          "typeClasses": []
+        },
+        "buildTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BuildTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -786,31 +885,22 @@
           "required": false,
           "typeClasses": []
         },
-        "provenanceId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProvenanceId",
-          "required": true,
-          "typeClasses": []
-        },
-        "recordedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RecordedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sourceCommit": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceCommit",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -838,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-issn under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "PhonologicalJudgment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -961,15 +1043,15 @@
           "cardinality": "ONE",
           "displayName": "serialPublication",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SerialPublication.serial-publication-has-judgment.PhonologicalJudgment",
+          "linkTypeRid": "ri.SerialPublication.has-phonological-judgment.PhonologicalJudgment",
           "objectTypeApiName": "SerialPublication",
           "status": "ACTIVE"
         },
         {
-          "apiName": "wasmArtifacts",
+          "apiName": "artifacts",
           "cardinality": "MANY",
-          "displayName": "wasmArtifacts",
-          "linkTypeRid": "ri.PhonologicalJudgment.phonological-judgment-uses-wasm-artifact.WasmArtifact",
+          "displayName": "artifacts",
+          "linkTypeRid": "ri.PhonologicalJudgment.was-produced-by-artifact.WasmArtifact",
           "objectTypeApiName": "WasmArtifact",
           "status": "ACTIVE"
         }
@@ -978,7 +1060,7 @@
         "aliases": [],
         "apiName": "PhonologicalJudgment",
         "datasources": [],
-        "description": "An AIUEOS phonological analysis result produced by the WASM judgment engine for a given text segment.",
+        "description": "A phonological analysis judgment produced by the AIUEOS WASM engine for a serial publication.",
         "displayName": "Phonological Judgment",
         "icon": {
           "color": "#2D72D2",
@@ -988,6 +1070,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PhonologicalJudgment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidenceScore": {
             "dataType": {
               "type": "double"
@@ -1036,18 +1130,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evaluatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EvaluatedAt",
-            "rid": "ri.PhonologicalJudgment.evaluatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1072,36 +1154,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inputText": {
+          "judgmentDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InputText",
-            "rid": "ri.PhonologicalJudgment.inputText",
+            "displayName": "JudgmentDigest",
+            "rid": "ri.PhonologicalJudgment.judgmentDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "judgmentTimestamp": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.PhonologicalJudgment.isApproved",
+            "displayName": "JudgmentTimestamp",
+            "rid": "ri.PhonologicalJudgment.judgmentTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "judgmentId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JudgmentId",
-            "rid": "ri.PhonologicalJudgment.judgmentId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PhonologicalJudgment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PhonologicalJudgment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1142,7 +1236,7 @@
     "ProvenanceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1155,7 +1249,7 @@
           "cardinality": "ONE",
           "displayName": "wasmArtifact",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WasmArtifact.wasm-artifact-has-provenance.ProvenanceRecord",
+          "linkTypeRid": "ri.WasmArtifact.has-provenance-chain.ProvenanceRecord",
           "objectTypeApiName": "WasmArtifact",
           "status": "ACTIVE"
         }
@@ -1164,7 +1258,7 @@
         "aliases": [],
         "apiName": "ProvenanceRecord",
         "datasources": [],
-        "description": "An immutable provenance entry linking a WASM artifact to its source inputs and build environment.",
+        "description": "A provenance chain record linking a WASM artifact to its build and publication lineage.",
         "displayName": "Provenance Record",
         "icon": {
           "color": "#2D72D2",
@@ -1174,12 +1268,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildEnvironment": {
+          "attestationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AttestationTimestamp",
+            "rid": "ri.ProvenanceRecord.attestationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildEnvironment",
-            "rid": "ri.ProvenanceRecord.buildEnvironment",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvenanceRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chainIntact": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ChainIntact",
+            "rid": "ri.ProvenanceRecord.chainIntact",
             "status": {
               "type": "active"
             },
@@ -1246,48 +1364,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.ProvenanceRecord.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "provenanceId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceId",
-            "rid": "ri.ProvenanceRecord.provenanceId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvenanceRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "provenanceChainDepth": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.ProvenanceRecord.recordedAt",
+            "displayName": "ProvenanceChainDepth",
+            "rid": "ri.ProvenanceRecord.provenanceChainDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceCommit": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceCommit",
-            "rid": "ri.ProvenanceRecord.sourceCommit",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvenanceRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceCommitHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceCommitHash",
+            "rid": "ri.ProvenanceRecord.sourceCommitHash",
             "status": {
               "type": "active"
             },
@@ -1328,7 +1446,7 @@
     "PublicationEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1341,7 +1459,7 @@
           "cardinality": "ONE",
           "displayName": "serialPublication",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SerialPublication.serial-publication-has-event.PublicationEvent",
+          "linkTypeRid": "ri.SerialPublication.emitted-publication-event.PublicationEvent",
           "objectTypeApiName": "SerialPublication",
           "status": "ACTIVE"
         }
@@ -1350,7 +1468,7 @@
         "aliases": [],
         "apiName": "PublicationEvent",
         "datasources": [],
-        "description": "A discrete event in the publication lifecycle of a serial, such as issue release, correction, or retraction.",
+        "description": "An immutable event emitted when a serial publication or judgment reaches a lifecycle state transition.",
         "displayName": "Publication Event",
         "icon": {
           "color": "#2D72D2",
@@ -1360,6 +1478,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1396,12 +1526,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventId": {
+          "eventPayloadDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventId",
-            "rid": "ri.PublicationEvent.eventId",
+            "displayName": "EventPayloadDigest",
+            "rid": "ri.PublicationEvent.eventPayloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EventTimestamp",
+            "rid": "ri.PublicationEvent.eventTimestamp",
             "status": {
               "type": "active"
             },
@@ -1444,36 +1586,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isNotified": {
+          "isImmutable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsNotified",
-            "rid": "ri.PublicationEvent.isNotified",
+            "displayName": "IsImmutable",
+            "rid": "ri.PublicationEvent.isImmutable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issueNumber": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "IssueNumber",
-            "rid": "ri.PublicationEvent.issueNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationEvent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "occurredAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "OccurredAt",
-            "rid": "ri.PublicationEvent.occurredAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1514,7 +1656,7 @@
     "RegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1523,10 +1665,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "serialPublications",
-          "cardinality": "MANY",
-          "displayName": "serialPublications",
-          "linkTypeRid": "ri.RegistryEntry.registry-entry-contains-serial.SerialPublication",
+          "apiName": "serialPublication",
+          "cardinality": "ONE",
+          "displayName": "serialPublication",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SerialPublication.tracked-by-registry-entry.RegistryEntry",
           "objectTypeApiName": "SerialPublication",
           "status": "ACTIVE"
         }
@@ -1535,7 +1678,7 @@
         "aliases": [],
         "apiName": "RegistryEntry",
         "datasources": [],
-        "description": "A top-level registry record in the network-awai dapp that aggregates serial publications, judgments, and artifacts under a governed namespace.",
+        "description": "A registry entry tracking the lifecycle state and governance status of a serial publication.",
         "displayName": "Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1545,6 +1688,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegistryEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1581,24 +1736,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EntryCount",
-            "rid": "ri.RegistryEntry.entryCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
+          "entryStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntryId",
-            "rid": "ri.RegistryEntry.entryId",
+            "displayName": "EntryStatus",
+            "rid": "ri.RegistryEntry.entryStatus",
             "status": {
               "type": "active"
             },
@@ -1611,6 +1754,18 @@
             },
             "displayName": "ExecutionMode",
             "rid": "ri.RegistryEntry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceLevel",
+            "rid": "ri.RegistryEntry.governanceLevel",
             "status": {
               "type": "active"
             },
@@ -1641,24 +1796,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "lastModifiedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.RegistryEntry.lastModifiedAt",
+            "displayName": "LastModifiedTimestamp",
+            "rid": "ri.RegistryEntry.lastModifiedTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "namespace": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Namespace",
-            "rid": "ri.RegistryEntry.namespace",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegistryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegistryEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1699,7 +1866,7 @@
     "SerialPublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1711,7 +1878,7 @@
           "apiName": "judgments",
           "cardinality": "MANY",
           "displayName": "judgments",
-          "linkTypeRid": "ri.SerialPublication.serial-publication-has-judgment.PhonologicalJudgment",
+          "linkTypeRid": "ri.SerialPublication.has-phonological-judgment.PhonologicalJudgment",
           "objectTypeApiName": "PhonologicalJudgment",
           "status": "ACTIVE"
         },
@@ -1719,17 +1886,34 @@
           "apiName": "events",
           "cardinality": "MANY",
           "displayName": "events",
-          "linkTypeRid": "ri.SerialPublication.serial-publication-has-event.PublicationEvent",
+          "linkTypeRid": "ri.SerialPublication.emitted-publication-event.PublicationEvent",
           "objectTypeApiName": "PublicationEvent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "registryEntry",
-          "cardinality": "ONE",
-          "displayName": "registryEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RegistryEntry.registry-entry-contains-serial.SerialPublication",
+          "apiName": "registryEntries",
+          "cardinality": "MANY",
+          "displayName": "registryEntries",
+          "linkTypeRid": "ri.SerialPublication.tracked-by-registry-entry.RegistryEntry",
           "objectTypeApiName": "RegistryEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.issn-phonological-registry-to-repository-anchor.SerialPublication",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.issn-phonological-registry-to-canonical-parent.SerialPublication",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1737,7 +1921,7 @@
         "aliases": [],
         "apiName": "SerialPublication",
         "datasources": [],
-        "description": "A bibliographic serial record identified by an ISSN, representing a journal, periodical, or continuing series tracked in the network-awai registry.",
+        "description": "A registered serial publication (journal, periodical, or series) identified by ISSN.",
         "displayName": "Serial Publication",
         "icon": {
           "color": "#2D72D2",
@@ -1747,6 +1931,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SerialPublication.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1819,36 +2015,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issnCode": {
+          "issnValue": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IssnCode",
-            "rid": "ri.SerialPublication.issnCode",
+            "displayName": "IssnValue",
+            "rid": "ri.SerialPublication.issnValue",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastVerifiedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SerialPublication.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationLanguage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationLanguage",
+            "rid": "ri.SerialPublication.publicationLanguage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastVerifiedAt",
-            "rid": "ri.SerialPublication.lastVerifiedAt",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.SerialPublication.registrationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationYear": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PublicationYear",
-            "rid": "ri.SerialPublication.publicationYear",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SerialPublication.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1901,7 +2121,7 @@
     "WasmArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1914,7 +2134,7 @@
           "cardinality": "ONE",
           "displayName": "phonologicalJudgment",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhonologicalJudgment.phonological-judgment-uses-wasm-artifact.WasmArtifact",
+          "linkTypeRid": "ri.PhonologicalJudgment.was-produced-by-artifact.WasmArtifact",
           "objectTypeApiName": "PhonologicalJudgment",
           "status": "ACTIVE"
         },
@@ -1922,7 +2142,7 @@
           "apiName": "provenanceRecords",
           "cardinality": "MANY",
           "displayName": "provenanceRecords",
-          "linkTypeRid": "ri.WasmArtifact.wasm-artifact-has-provenance.ProvenanceRecord",
+          "linkTypeRid": "ri.WasmArtifact.has-provenance-chain.ProvenanceRecord",
           "objectTypeApiName": "ProvenanceRecord",
           "status": "ACTIVE"
         }
@@ -1931,7 +2151,7 @@
         "aliases": [],
         "apiName": "WasmArtifact",
         "datasources": [],
-        "description": "A compiled WebAssembly module used by the AIUEOS judgment engine, with versioned provenance tracking.",
+        "description": "A WebAssembly binary artifact used for phonological judgment computation.",
         "displayName": "WASM Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1941,12 +2161,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "artifactDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.WasmArtifact.artifactId",
+            "displayName": "ArtifactDigest",
+            "rid": "ri.WasmArtifact.artifactDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artifactSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ArtifactSizeBytes",
+            "rid": "ri.WasmArtifact.artifactSizeBytes",
             "status": {
               "type": "active"
             },
@@ -1965,12 +2197,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "byteSize": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ByteSize",
-            "rid": "ri.WasmArtifact.byteSize",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasmArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2037,24 +2269,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSigned": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSigned",
-            "rid": "ri.WasmArtifact.isSigned",
+            "displayName": "IsVerified",
+            "rid": "ri.WasmArtifact.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "moduleVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModuleVersion",
-            "rid": "ri.WasmArtifact.moduleVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasmArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasmArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2335,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "issnPhonologicalRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "issnPhonologicalRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.issn-phonological-registry-to-repository-anchor.SerialPublication",
+          "objectTypeApiName": "SerialPublication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "issnPhonologicalRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "issnPhonologicalRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.issn-phonological-registry-to-canonical-parent.SerialPublication",
+          "objectTypeApiName": "SerialPublication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppIssn",
-    "description": "Ontology for ISSN serial publication records, AIUEOS phonological judgment artifacts, and their provenance chain within the network-awai dapp ecosystem.",
-    "displayName": "ISSN AIUEOS Judgment Ontology",
+    "description": "Ontology governing ISSN serial publications, phonological judgments, WASM artifact provenance, and publication event lifecycle for the AIUEOS dapp.",
+    "displayName": "ISSN Phonological Judgment Registry",
     "rid": "ri.ontology.main.ontology.network-awai-app-issn-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
