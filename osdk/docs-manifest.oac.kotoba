@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for network-awai/app-issn
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.issnphonologicalregistry.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-issn")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2062)
+    (:md/sha256 "a6900b096ac594aee081a8ae02878d64c6a6db714df39661e799758f6c809dcf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/issn-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 1856)
+    (:md/sha256 "a4b3f07aab8c793b5229d8f9c2296b54a329fc7bdcd6877e89c7cddbb5a6fe24"))
+
+)

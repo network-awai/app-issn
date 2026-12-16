@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace lockRegistryEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,20 +35,20 @@ export namespace lockRegistryEntry {
       nullable: false;
       type: 'string';
     };
-    entryCount: {
-      displayName: 'EntryCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    entryId: {
-      displayName: 'EntryId';
+    entryStatus: {
+      displayName: 'EntryStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceLevel: {
+      displayName: 'GovernanceLevel';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,16 +65,22 @@ export namespace lockRegistryEntry {
       nullable: true;
       type: 'boolean';
     };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    namespace: {
-      displayName: 'Namespace';
+    lastModifiedTimestamp: {
+      displayName: 'LastModifiedTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +98,32 @@ export namespace lockRegistryEntry {
   };
 
   /**
-   * Locks a registry entry to prevent further mutations, typically after a governance review cycle.
+   * Locks a registry entry to prevent further modifications, enforcing governance immutability.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entryCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly entryId: ActionParam.PrimitiveType<'string'>;
+    readonly entryStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isLocked?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastModifiedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly namespace: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace lockRegistryEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Locks a registry entry to prevent further mutations, typically after a governance review cycle.
+     * Locks a registry entry to prevent further modifications, enforcing governance immutability.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: lockRegistryEntry.Params,
@@ -132,29 +148,31 @@ export namespace lockRegistryEntry {
 }
 
 /**
- * Locks a registry entry to prevent further mutations, typically after a governance review cycle.
+ * Locks a registry entry to prevent further modifications, enforcing governance immutability.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} entryCount
- * @param {ActionParam.PrimitiveType<"string">} entryId
+ * @param {ActionParam.PrimitiveType<"string">} entryStatus
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceLevel
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isLocked]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
- * @param {ActionParam.PrimitiveType<"string">} namespace
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastModifiedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface lockRegistryEntry extends ActionDefinition<lockRegistryEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'lockRegistryEntry';
-    description: 'Locks a registry entry to prevent further mutations, typically after a governance review cycle.';
+    description: 'Locks a registry entry to prevent further modifications, enforcing governance immutability.';
     displayName: 'Lock Registry Entry';
     modifiedEntities: {
       RegistryEntry: {

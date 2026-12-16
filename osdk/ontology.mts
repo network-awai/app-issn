@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-issn under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,24 @@ export const objSerialPublication = defineObject({
   apiName: "SerialPublication",
   displayName: "Serial Publication",
   pluralDisplayName: "Serial Publications",
-  description: "A bibliographic serial record identified by an ISSN, representing a journal, periodical, or continuing series tracked in the network-awai registry.",
+  description: "A registered serial publication (journal, periodical, or series) identified by ISSN.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    issnCode: str(),
+    issnValue: str(),
     title: str(),
-    publicationYear: int(),
+    publicationLanguage: str(),
+    registrationTimestamp: ts(),
     isActive: bool(),
-    lastVerifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +155,22 @@ export const objPhonologicalJudgment = defineObject({
   apiName: "PhonologicalJudgment",
   displayName: "Phonological Judgment",
   pluralDisplayName: "Phonological Judgments",
-  description: "An AIUEOS phonological analysis result produced by the WASM judgment engine for a given text segment.",
+  description: "A phonological analysis judgment produced by the AIUEOS WASM engine for a serial publication.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    judgmentId: str(),
-    inputText: str(),
+    judgmentDigest: str(),
     confidenceScore: dbl(),
-    isApproved: bool(),
-    evaluatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    judgmentTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +180,23 @@ export const objWasmArtifact = defineObject({
   apiName: "WasmArtifact",
   displayName: "WASM Artifact",
   pluralDisplayName: "WASM Artifacts",
-  description: "A compiled WebAssembly module used by the AIUEOS judgment engine, with versioned provenance tracking.",
+  description: "A WebAssembly binary artifact used for phonological judgment computation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    artifactId: str(),
-    moduleVersion: str(),
+    artifactDigest: str(),
+    artifactSizeBytes: int(),
     buildTimestamp: ts(),
-    isSigned: bool(),
-    byteSize: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +206,23 @@ export const objProvenanceRecord = defineObject({
   apiName: "ProvenanceRecord",
   displayName: "Provenance Record",
   pluralDisplayName: "Provenance Records",
-  description: "An immutable provenance entry linking a WASM artifact to its source inputs and build environment.",
+  description: "A provenance chain record linking a WASM artifact to its build and publication lineage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    provenanceId: str(),
-    sourceCommit: str(),
-    buildEnvironment: str(),
-    isVerified: bool(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceCommitHash: str(),
+    provenanceChainDepth: int(),
+    attestationTimestamp: ts(),
+    chainIntact: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +232,23 @@ export const objPublicationEvent = defineObject({
   apiName: "PublicationEvent",
   displayName: "Publication Event",
   pluralDisplayName: "Publication Events",
-  description: "A discrete event in the publication lifecycle of a serial, such as issue release, correction, or retraction.",
+  description: "An immutable event emitted when a serial publication or judgment reaches a lifecycle state transition.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    eventId: str(),
     eventType: str(),
-    issueNumber: int(),
-    isNotified: bool(),
-    occurredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    eventTimestamp: ts(),
+    eventPayloadDigest: str(),
+    isImmutable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,28 +258,30 @@ export const objRegistryEntry = defineObject({
   apiName: "RegistryEntry",
   displayName: "Registry Entry",
   pluralDisplayName: "Registry Entrys",
-  description: "A top-level registry record in the network-awai dapp that aggregates serial publications, judgments, and artifacts under a governed namespace.",
+  description: "A registry entry tracking the lifecycle state and governance status of a serial publication.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    entryId: str(),
-    namespace: str(),
-    entryCount: int(),
+    entryStatus: str(),
+    governanceLevel: str(),
+    lastModifiedTimestamp: ts(),
     isLocked: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSerialPublicationHasJudgment = defineLink({
-  apiName: "serialPublicationHasJudgment",
+export const linkHasPhonologicalJudgment = defineLink({
+  apiName: "hasPhonologicalJudgment",
   one: {
     object: objSerialPublication,
     metadata: {
@@ -247,14 +303,14 @@ export const linkSerialPublicationHasJudgment = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPhonologicalJudgmentUsesWasmArtifact = defineLink({
-  apiName: "phonologicalJudgmentUsesWasmArtifact",
+export const linkWasProducedByArtifact = defineLink({
+  apiName: "wasProducedByArtifact",
   one: {
     object: objPhonologicalJudgment,
     metadata: {
-      apiName: "wasmArtifacts",
-      displayName: "wasmArtifacts",
-      pluralDisplayName: "wasmArtifacts",
+      apiName: "artifacts",
+      displayName: "artifacts",
+      pluralDisplayName: "artifacts",
       visibility: "NORMAL",
     },
   },
@@ -270,8 +326,8 @@ export const linkPhonologicalJudgmentUsesWasmArtifact = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWasmArtifactHasProvenance = defineLink({
-  apiName: "wasmArtifactHasProvenance",
+export const linkHasProvenanceChain = defineLink({
+  apiName: "hasProvenanceChain",
   one: {
     object: objWasmArtifact,
     metadata: {
@@ -293,8 +349,8 @@ export const linkWasmArtifactHasProvenance = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSerialPublicationHasEvent = defineLink({
-  apiName: "serialPublicationHasEvent",
+export const linkEmittedPublicationEvent = defineLink({
+  apiName: "emittedPublicationEvent",
   one: {
     object: objSerialPublication,
     metadata: {
@@ -316,40 +372,86 @@ export const linkSerialPublicationHasEvent = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegistryEntryContainsSerial = defineLink({
-  apiName: "registryEntryContainsSerial",
+export const linkTrackedByRegistryEntry = defineLink({
+  apiName: "trackedByRegistryEntry",
   one: {
-    object: objRegistryEntry,
+    object: objSerialPublication,
     metadata: {
-      apiName: "serialPublications",
-      displayName: "serialPublications",
-      pluralDisplayName: "serialPublications",
+      apiName: "registryEntries",
+      displayName: "registryEntries",
+      pluralDisplayName: "registryEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSerialPublication,
+    object: objRegistryEntry,
     metadata: {
-      apiName: "registryEntry",
-      displayName: "registryEntry",
-      pluralDisplayName: "registryEntry",
+      apiName: "serialPublication",
+      displayName: "serialPublication",
+      pluralDisplayName: "serialPublication",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "issnPhonologicalRegistryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "issnPhonologicalRegistryGovernedRecords",
+      displayName: "issnPhonologicalRegistryGovernedRecords",
+      pluralDisplayName: "issnPhonologicalRegistryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSerialPublication,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "issnPhonologicalRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "issnPhonologicalRegistryDomainItems",
+      displayName: "issnPhonologicalRegistryDomainItems",
+      pluralDisplayName: "issnPhonologicalRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSerialPublication,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterSerialPublication = defineCreateObjectAction({
   objectType: objSerialPublication,
   apiName: "register-serial-publication",
   displayName: "Register Serial Publication",
-  description: "Registers a new serial publication with a validated ISSN code and initial metadata into the network-awai registry.",
+  description: "Registers a new serial publication with ISSN validation and creates an initial registry entry.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    issnCode: reqStr(),
+    issnValue: reqStr(),
     title: reqStr(),
-    publicationYear: reqInt(),
+    publicationLanguage: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,51 +464,13 @@ export const actionApprovePhonologicalJudgment = defineCreateObjectAction({
   objectType: objPhonologicalJudgment,
   apiName: "approve-phonological-judgment",
   displayName: "Approve Phonological Judgment",
-  description: "Marks a phonological judgment artifact as human-approved, enabling downstream publication workflows.",
+  description: "Approves a phonological judgment, transitioning its execution mode from VALIDATE_ONLY to VALIDATE_AND_EXECUTE.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    judgmentId: reqStr(),
-    inputText: reqStr(),
+    judgmentDigest: reqStr(),
     confidenceScore: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyWasmProvenance = defineCreateObjectAction({
-  objectType: objProvenanceRecord,
-  apiName: "verify-wasm-provenance",
-  displayName: "Verify WASM Provenance",
-  description: "Cryptographically verifies the provenance chain for a WASM artifact's build record.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    provenanceId: reqStr(),
-    sourceCommit: reqStr(),
-    buildEnvironment: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEmitPublicationEvent = defineCreateObjectAction({
-  objectType: objPublicationEvent,
-  apiName: "emit-publication-event",
-  displayName: "Emit Publication Event",
-  description: "Records a new publication lifecycle event (issue, correction, retraction) against a serial publication.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    eventId: reqStr(),
-    eventType: reqStr(),
-    issueNumber: reqInt(),
+    judgmentTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +483,51 @@ export const actionLockRegistryEntry = defineCreateObjectAction({
   objectType: objRegistryEntry,
   apiName: "lock-registry-entry",
   displayName: "Lock Registry Entry",
-  description: "Locks a registry entry to prevent further mutations, typically after a governance review cycle.",
+  description: "Locks a registry entry to prevent further modifications, enforcing governance immutability.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    entryId: reqStr(),
-    namespace: reqStr(),
-    entryCount: reqInt(),
+    entryStatus: reqStr(),
+    governanceLevel: reqStr(),
+    lastModifiedTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEmitPublicationEvent = defineCreateObjectAction({
+  objectType: objPublicationEvent,
+  apiName: "emit-publication-event",
+  displayName: "Emit Publication Event",
+  description: "Emits an immutable publication event recording a lifecycle state transition.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    eventType: reqStr(),
+    eventTimestamp: reqTs(),
+    eventPayloadDigest: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyWasmProvenance = defineCreateObjectAction({
+  objectType: objWasmArtifact,
+  apiName: "verify-wasm-provenance",
+  displayName: "Verify WASM Provenance",
+  description: "Verifies the cryptographic provenance chain of a WASM artifact against its source commit.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    artifactDigest: reqStr(),
+    artifactSizeBytes: reqInt(),
+    buildTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

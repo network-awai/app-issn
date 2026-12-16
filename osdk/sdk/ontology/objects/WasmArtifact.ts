@@ -18,16 +18,18 @@ import type {
 
 export namespace WasmArtifact {
   export type PropertyKeys =
-    | 'artifactId'
+    | 'artifactDigest'
+    | 'artifactSizeBytes'
     | 'buildTimestamp'
-    | 'byteSize'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSigned'
-    | 'moduleVersion'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -40,9 +42,15 @@ export namespace WasmArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'ArtifactDigest'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly artifactDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactSizeBytes'
+     */
+    readonly artifactSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +60,9 @@ export namespace WasmArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ByteSize'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly byteSize: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +96,21 @@ export namespace WasmArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsSigned'
+     *   display name: 'IsVerified'
      */
-    readonly isSigned: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModuleVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly moduleVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
     strictProps: WasmArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WasmArtifact';
-    description: 'A compiled WebAssembly module used by the AIUEOS judgment engine, with versioned provenance tracking.';
+    description: 'A WebAssembly binary artifact used for phonological judgment computation.';
     displayName: 'WASM Artifact';
     icon: {
       type: 'blueprint';
@@ -148,10 +162,10 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       phonologicalJudgment: $ObjectMetadata.Link<PhonologicalJudgment, false>;
@@ -164,9 +178,15 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'ArtifactDigest'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactSizeBytes'
+       */
+      artifactSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,9 +196,9 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ByteSize'
+       *   display name: 'CanonicalTargetId'
        */
-      byteSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +232,21 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSigned'
+       *   display name: 'IsVerified'
        */
-      isSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModuleVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      moduleVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

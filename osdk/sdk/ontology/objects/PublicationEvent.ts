@@ -17,16 +17,18 @@ import type {
 
 export namespace PublicationEvent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventId'
+    | 'eventPayloadDigest'
+    | 'eventTimestamp'
     | 'eventType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isNotified'
-    | 'issueNumber'
-    | 'occurredAt'
+    | 'isImmutable'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,6 +37,12 @@ export namespace PublicationEvent {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +64,15 @@ export namespace PublicationEvent {
     /**
      *   property status: active
      *
-     *   display name: 'EventId'
+     *   display name: 'EventPayloadDigest'
      */
-    readonly eventId: $PropType['string'] | undefined;
+    readonly eventPayloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EventTimestamp'
+     */
+    readonly eventTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +94,21 @@ export namespace PublicationEvent {
     /**
      *   property status: active
      *
-     *   display name: 'IsNotified'
+     *   display name: 'IsImmutable'
      */
-    readonly isNotified: $PropType['boolean'] | undefined;
+    readonly isImmutable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssueNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issueNumber: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface PublicationEvent extends $ObjectTypeDefinition {
     strictProps: PublicationEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PublicationEvent';
-    description: 'A discrete event in the publication lifecycle of a serial, such as issue release, correction, or retraction.';
+    description: 'An immutable event emitted when a serial publication or judgment reaches a lifecycle state transition.';
     displayName: 'Publication Event';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface PublicationEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       serialPublication: $ObjectMetadata.Link<SerialPublication, false>;
@@ -158,6 +172,12 @@ export interface PublicationEvent extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +199,15 @@ export interface PublicationEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventId'
+       *   display name: 'EventPayloadDigest'
        */
-      eventId: $PropertyDef<'string', 'nullable', 'single'>;
+      eventPayloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EventTimestamp'
+       */
+      eventTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +229,21 @@ export interface PublicationEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsNotified'
+       *   display name: 'IsImmutable'
        */
-      isNotified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssueNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      issueNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -18,25 +18,32 @@ import type {
 
 export namespace PhonologicalJudgment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evaluatedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inputText'
-    | 'isApproved'
-    | 'judgmentId'
+    | 'judgmentDigest'
+    | 'judgmentTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly artifacts: WasmArtifact.ObjectSet;
     readonly serialPublication: $SingleLinkAccessor<SerialPublication>;
-    readonly wasmArtifacts: WasmArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +71,6 @@ export namespace PhonologicalJudgment {
     /**
      *   property status: active
      *
-     *   display name: 'EvaluatedAt'
-     */
-    readonly evaluatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +83,27 @@ export namespace PhonologicalJudgment {
     /**
      *   property status: active
      *
-     *   display name: 'InputText'
+     *   display name: 'JudgmentDigest'
      */
-    readonly inputText: $PropType['string'] | undefined;
+    readonly judgmentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'JudgmentTimestamp'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly judgmentTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JudgmentId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly judgmentId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +146,7 @@ export interface PhonologicalJudgment extends $ObjectTypeDefinition {
     strictProps: PhonologicalJudgment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PhonologicalJudgment';
-    description: 'An AIUEOS phonological analysis result produced by the WASM judgment engine for a given text segment.';
+    description: 'A phonological analysis judgment produced by the AIUEOS WASM engine for a serial publication.';
     displayName: 'Phonological Judgment';
     icon: {
       type: 'blueprint';
@@ -148,19 +155,25 @@ export interface PhonologicalJudgment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      artifacts: $ObjectMetadata.Link<WasmArtifact, true>;
       serialPublication: $ObjectMetadata.Link<SerialPublication, false>;
-      wasmArtifacts: $ObjectMetadata.Link<WasmArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +201,6 @@ export interface PhonologicalJudgment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvaluatedAt'
-       */
-      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +213,27 @@ export interface PhonologicalJudgment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InputText'
+       *   display name: 'JudgmentDigest'
        */
-      inputText: $PropertyDef<'string', 'nullable', 'single'>;
+      judgmentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'JudgmentTimestamp'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      judgmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JudgmentId'
+       *   display name: 'OntologyVerificationState'
        */
-      judgmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

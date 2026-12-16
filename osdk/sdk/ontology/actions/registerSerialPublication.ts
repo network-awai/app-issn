@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerSerialPublication {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,23 +53,35 @@ export namespace registerSerialPublication {
       nullable: true;
       type: 'boolean';
     };
-    issnCode: {
-      displayName: 'IssnCode';
+    issnValue: {
+      displayName: 'IssnValue';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastVerifiedAt: {
-      displayName: 'LastVerifiedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationLanguage: {
+      displayName: 'PublicationLanguage';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    publicationYear: {
-      displayName: 'PublicationYear';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     title: {
       displayName: 'Title';
@@ -86,9 +104,11 @@ export namespace registerSerialPublication {
   };
 
   /**
-   * Registers a new serial publication with a validated ISSN code and initial metadata into the network-awai registry.
+   * Registers a new serial publication with ISSN validation and creates an initial registry entry.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,11 +121,15 @@ export namespace registerSerialPublication {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly issnCode: ActionParam.PrimitiveType<'string'>;
+    readonly issnValue: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publicationYear: ActionParam.PrimitiveType<'integer'>;
+    readonly publicationLanguage: ActionParam.PrimitiveType<'string'>;
+
+    readonly registrationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace registerSerialPublication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new serial publication with a validated ISSN code and initial metadata into the network-awai registry.
+     * Registers a new serial publication with ISSN validation and creates an initial registry entry.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSerialPublication.Params,
@@ -132,21 +156,24 @@ export namespace registerSerialPublication {
 }
 
 /**
- * Registers a new serial publication with a validated ISSN code and initial metadata into the network-awai registry.
+ * Registers a new serial publication with ISSN validation and creates an initial registry entry.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} issnCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
- * @param {ActionParam.PrimitiveType<"integer">} publicationYear
+ * @param {ActionParam.PrimitiveType<"string">} issnValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicationLanguage
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace registerSerialPublication {
 export interface registerSerialPublication extends ActionDefinition<registerSerialPublication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSerialPublication';
-    description: 'Registers a new serial publication with a validated ISSN code and initial metadata into the network-awai registry.';
+    description: 'Registers a new serial publication with ISSN validation and creates an initial registry entry.';
     displayName: 'Register Serial Publication';
     modifiedEntities: {
       SerialPublication: {

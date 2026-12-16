@@ -11,10 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyWasmProvenance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildEnvironment: {
-      displayName: 'BuildEnvironment';
+    artifactDigest: {
+      displayName: 'ArtifactDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    artifactSizeBytes: {
+      displayName: 'ArtifactSizeBytes';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    buildTimestamp: {
+      displayName: 'BuildTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,22 +71,16 @@ export namespace verifyWasmProvenance {
       nullable: true;
       type: 'boolean';
     };
-    provenanceId: {
-      displayName: 'ProvenanceId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    recordedAt: {
-      displayName: 'RecordedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    sourceCommit: {
-      displayName: 'SourceCommit';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +98,16 @@ export namespace verifyWasmProvenance {
   };
 
   /**
-   * Cryptographically verifies the provenance chain for a WASM artifact's build record.
+   * Verifies the cryptographic provenance chain of a WASM artifact against its source commit.
    */
   export interface Params {
-    readonly buildEnvironment: ActionParam.PrimitiveType<'string'>;
+    readonly artifactDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly artifactSizeBytes: ActionParam.PrimitiveType<'integer'>;
+
+    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +121,9 @@ export namespace verifyWasmProvenance {
 
     readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly provenanceId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly sourceCommit: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace verifyWasmProvenance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Cryptographically verifies the provenance chain for a WASM artifact's build record.
+     * Verifies the cryptographic provenance chain of a WASM artifact against its source commit.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyWasmProvenance.Params,
@@ -132,32 +148,34 @@ export namespace verifyWasmProvenance {
 }
 
 /**
- * Cryptographically verifies the provenance chain for a WASM artifact's build record.
+ * Verifies the cryptographic provenance chain of a WASM artifact against its source commit.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} buildEnvironment
+ * @param {ActionParam.PrimitiveType<"string">} artifactDigest
+ * @param {ActionParam.PrimitiveType<"integer">} artifactSizeBytes
+ * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} provenanceId
- * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
- * @param {ActionParam.PrimitiveType<"string">} sourceCommit
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyWasmProvenance extends ActionDefinition<verifyWasmProvenance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyWasmProvenance';
-    description: "Cryptographically verifies the provenance chain for a WASM artifact's build record.";
+    description: 'Verifies the cryptographic provenance chain of a WASM artifact against its source commit.';
     displayName: 'Verify WASM Provenance';
     modifiedEntities: {
-      ProvenanceRecord: {
+      WasmArtifact: {
         created: true;
         modified: false;
       };

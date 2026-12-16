@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PhonologicalJudgment } from './PhonologicalJudgment.js';
 import type { PublicationEvent } from './PublicationEvent.js';
 import type { RegistryEntry } from './RegistryEntry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +21,37 @@ import type {
 
 export namespace SerialPublication {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'issnCode'
-    | 'lastVerifiedAt'
-    | 'publicationYear'
+    | 'issnValue'
+    | 'ontologyVerificationState'
+    | 'publicationLanguage'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly events: PublicationEvent.ObjectSet;
     readonly judgments: PhonologicalJudgment.ObjectSet;
-    readonly registryEntry: $SingleLinkAccessor<RegistryEntry>;
+    readonly registryEntries: RegistryEntry.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,21 +91,33 @@ export namespace SerialPublication {
     /**
      *   property status: active
      *
-     *   display name: 'IssnCode'
+     *   display name: 'IssnValue'
      */
-    readonly issnCode: $PropType['string'] | undefined;
+    readonly issnValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastVerifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationYear'
+     *   display name: 'PublicationLanguage'
      */
-    readonly publicationYear: $PropType['integer'] | undefined;
+    readonly publicationLanguage: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +166,7 @@ export interface SerialPublication extends $ObjectTypeDefinition {
     strictProps: SerialPublication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SerialPublication';
-    description: 'A bibliographic serial record identified by an ISSN, representing a journal, periodical, or continuing series tracked in the network-awai registry.';
+    description: 'A registered serial publication (journal, periodical, or series) identified by ISSN.';
     displayName: 'Serial Publication';
     icon: {
       type: 'blueprint';
@@ -150,20 +175,28 @@ export interface SerialPublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       events: $ObjectMetadata.Link<PublicationEvent, true>;
       judgments: $ObjectMetadata.Link<PhonologicalJudgment, true>;
-      registryEntry: $ObjectMetadata.Link<RegistryEntry, false>;
+      registryEntries: $ObjectMetadata.Link<RegistryEntry, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,33 @@ export interface SerialPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssnCode'
+       *   display name: 'IssnValue'
        */
-      issnCode: $PropertyDef<'string', 'nullable', 'single'>;
+      issnValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastVerifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationYear'
+       *   display name: 'PublicationLanguage'
        */
-      publicationYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      publicationLanguage: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
