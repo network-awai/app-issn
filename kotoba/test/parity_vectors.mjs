@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // aiueos/issn_judgment.cljk（判定コア）と正本 TS（kotoba/src/types.ts）の
 // 実行 parity。同一ベクタを node で直接実行して照合（guest 側は amu test で検証済み）。
 import { isValidIssn, normalizeIssn, formatIssn } from "../src/types.ts";
